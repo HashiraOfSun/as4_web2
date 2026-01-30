@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Analytical Platform (MongoDB Time-Series)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .row { display:flex; flex-wrap:wrap; gap:16px; align-items:end; }
+    label { display:block; font-size: 12px; margin-bottom:6px; }
+    input, select, button { padding:10px; font-size:14px; }
+    button { cursor:pointer; }
+    .card { border:1px solid #ddd; border-radius:12px; padding:16px; margin-top:16px; }
+    .metrics { display:flex; flex-wrap:wrap; gap:16px; }
+    .metric { min-width: 140px; }
+    .error { color:#b00020; margin-top:10px; }
+    canvas { max-width: 100%; }
+  </style>
+</head>
+<body>
+  <h2>Analytical Platform</h2>
+  <p>Choose a field and date range to build a time-series chart and calculate metrics.</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="field">Field</label>
+        <select id="field">
+          <option value="field1">field1</option>
+          <option value="field2">field2</option>
+          <option value="field3">field3</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="start">Start date (YYYY-MM-DD)</label>
+        <input id="start" type="date" />
+      </div>
+
+      <div>
+        <label for="end">End date (YYYY-MM-DD)</label>
+        <input id="end" type="date" />
+      </div>
+
+      <div>
+        <label for="chartType">Chart type</label>
+        <select id="chartType">
+          <option value="line">Line</option>
+          <option value="bar">Bar</option>
+        </select>
+      </div>
+
+      <button id="loadBtn">Load data</button>
+    </div>
+
+    <div id="error" class="error"></div>
+  </div>
+
+  <div class="card">
+    <h3>Chart</h3>
+    <canvas id="chart" height="120"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Metrics</h3>
+    <div class="metrics">
+      <div class="metric"><b>Average</b><div id="mAvg">—</div></div>
+      <div class="metric"><b>Min</b><div id="mMin">—</div></div>
+      <div class="metric"><b>Max</b><div id="mMax">—</div></div>
+      <div class="metric"><b>Std Dev</b><div id="mStd">—</div></div>
+      <div class="metric"><b>Count</b><div id="mCount">—</div></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
